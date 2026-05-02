@@ -1,0 +1,26 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$primary: mat.define-palette(mat.$orange-palette, 600);
+$accent: mat.define-palette(mat.$purple-palette, A200, A100, A400);
+
+$theme: mat.define-light-theme((
+  color: (primary: $primary, accent: $accent),
+  typography: mat.define-typography-config(),
+  density: 0
+));
+
+@include mat.all-component-themes($theme);
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Nunito', Roboto, sans-serif;
+  background: linear-gradient(135deg, #fff9c4 0%, #fce4ec 35%, #e1f5fe 70%, #f3e5f5 100%);
+  background-attachment: fixed;
+}

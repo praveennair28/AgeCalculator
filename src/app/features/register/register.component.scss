@@ -1,0 +1,50 @@
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+}
+
+.page-title {
+  margin-bottom: 1.5rem;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 440px;
+
+  mat-card-content {
+    padding-right: 24px;
+  }
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.register-error {
+  color: var(--mdc-theme-error, #f44336);
+  font-size: 0.875rem;
+  margin: 0 0 0.75rem;
+}
+
+.nav-link {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+
+  a {
+    color: var(--mdc-theme-primary, #e65100);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover { text-decoration: underline; }
+  }
+}

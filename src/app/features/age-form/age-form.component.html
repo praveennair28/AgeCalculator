@@ -1,0 +1,69 @@
+<div class="page-wrapper">
+  <div class="page-header">
+    <h1 class="page-title">Age Calculator</h1>
+    <button mat-stroked-button type="button" (click)="logout()">
+      <mat-icon>logout</mat-icon> Logout
+    </button>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+      <form [formGroup]="ageForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Name -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+          <input
+            matInput
+            formControlName="name"
+            type="text"
+            id="name"
+            autocomplete="name"
+            [attr.aria-describedby]="submitted && nameErrors ? 'name-error' : null"
+          />
+          @if (submitted && nameErrors) {
+            <mat-error id="name-error" role="alert">
+              @if (nameErrors['required']) { Name is required. }
+              @else if (nameErrors['minlength']) { Name must be at least 2 characters. }
+              @else if (nameErrors['maxlength']) { Name must be 100 characters or fewer. }
+              @else if (nameErrors['pattern']) { Name may only contain letters, spaces, hyphens, or apostrophes. }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Date of Birth -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Date of Birth</mat-label>
+          <input
+            matInput
+            formControlName="dateOfBirth"
+            type="date"
+            id="dateOfBirth"
+            [attr.aria-describedby]="submitted && dobErrors ? 'dob-error' : null"
+          />
+          @if (submitted && dobErrors) {
+            <mat-error id="dob-error" role="alert">
+              @if (dobErrors['required']) { Date of birth is required. }
+              @else if (dobErrors['futureDate']) { Date of birth cannot be in the future. }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button mat-raised-button color="primary" type="submit" (click)="onSubmit()">🚀 Find My Age!</button>
+          <button mat-stroked-button type="button" (click)="resetForm()">🔄 Reset</button>
+        </div>
+
+      </form>
+
+      <!-- Result -->
+      @if (calculatedAge !== null) {
+        <div class="result" aria-live="polite" role="status">
+          You are {{ calculatedAge }} years old!
+        </div>
+      }
+
+    </mat-card-content>
+  </mat-card>
+</div>

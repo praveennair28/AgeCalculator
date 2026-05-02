@@ -1,0 +1,41 @@
+<div class="page-wrapper">
+  <h1 class="page-title">Age Calculator</h1>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username</mat-label>
+          <input matInput formControlName="username" type="text" id="username" autocomplete="username" />
+          @if (loginForm.get('username')?.touched && loginForm.get('username')?.hasError('required')) {
+            <mat-error>Username is required.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'" id="password" autocomplete="current-password" />
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword" [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (loginForm.get('password')?.touched && loginForm.get('password')?.hasError('required')) {
+            <mat-error>Password is required.</mat-error>
+          }
+        </mat-form-field>
+
+        @if (loginFailed) {
+          <p class="login-error" role="alert">Invalid username or password.</p>
+        }
+
+        <div class="actions">
+          <button mat-raised-button color="primary" type="submit" (click)="onSubmit()">Login</button>
+        </div>
+
+      </form>
+
+      <p class="nav-link">Don't have an account? <a routerLink="/register">Register</a></p>
+
+    </mat-card-content>
+  </mat-card>
+</div>

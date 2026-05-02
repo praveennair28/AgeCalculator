@@ -1,0 +1,62 @@
+<div class="page-wrapper">
+  <h1 class="page-title">Create Account</h1>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username</mat-label>
+          <input matInput formControlName="username" type="text" id="username" autocomplete="username" />
+          @if (registerForm.get('username')?.touched && registerForm.get('username')?.errors) {
+            <mat-error>
+              @if (registerForm.get('username')?.hasError('required')) { Username is required. }
+              @else if (registerForm.get('username')?.hasError('minlength')) { Username must be at least 3 characters. }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'" id="password" autocomplete="new-password" />
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword" [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (registerForm.get('password')?.touched && registerForm.get('password')?.errors) {
+            <mat-error>
+              @if (registerForm.get('password')?.hasError('required')) { Password is required. }
+              @else if (registerForm.get('password')?.hasError('minlength')) { Password must be at least 6 characters. }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirm Password</mat-label>
+          <input matInput formControlName="confirmPassword" [type]="hideConfirm ? 'password' : 'text'" id="confirmPassword" autocomplete="new-password" />
+          <button mat-icon-button matSuffix type="button" (click)="hideConfirm = !hideConfirm" [attr.aria-label]="hideConfirm ? 'Show password' : 'Hide password'">
+            <mat-icon>{{ hideConfirm ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (registerForm.get('confirmPassword')?.touched) {
+            @if (registerForm.get('confirmPassword')?.hasError('required')) {
+              <mat-error>Please confirm your password.</mat-error>
+            } @else if (registerForm.hasError('passwordMismatch')) {
+              <mat-error>Passwords do not match.</mat-error>
+            }
+          }
+        </mat-form-field>
+
+        @if (duplicateUser) {
+          <p class="register-error" role="alert">Username already taken. Please choose another.</p>
+        }
+
+        <div class="actions">
+          <button mat-raised-button color="primary" type="submit" (click)="onSubmit()">Register</button>
+        </div>
+
+      </form>
+
+      <p class="nav-link">Already have an account? <a routerLink="/login">Sign in</a></p>
+
+    </mat-card-content>
+  </mat-card>
+</div>
