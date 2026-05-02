@@ -27,6 +27,11 @@
   display: flex;
   justify-content: flex-end;
   margin-top: 0.5rem;
+
+  button[type="submit"] {
+    background: linear-gradient(135deg, #ff8c00, #ffd700);
+    color: #fff;
+  }
 }
 
 .login-error {
